@@ -1,65 +1,64 @@
-import Image from "next/image";
-
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className="mx-auto flex max-w-5xl flex-col gap-16 px-4 pb-16 pt-10">
+      <section className="grid gap-10 md:grid-cols-[3fr,2fr] md:items-center">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-blue-400">
+            Mathematics · Data Science · Biology
           </p>
+          <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+            <span className="bg-gradient-to-r from-blue-400 via-cyan-300 to-purple-400 bg-clip-text text-transparent">
+              Ph.D. student in Mathematics
+            </span>
+            <span className="block text-slate-100 mt-2">
+              exploring data‑driven models of real‑world systems.
+            </span>
+          </h1>
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-300">
+            Passionate about mathematical biology, biostatistics, and
+            computational modeling. This portfolio shares research, teaching
+            experience, and projects built at the intersection of theory and
+            applications.
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href="/projects"
+              className="rounded-full bg-blue-500 px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-400 transition-colors"
+            >
+              View projects
+            </a>
+            <a
+              href="/about"
+              className="rounded-full border border-slate-700 px-5 py-2 text-sm font-medium text-slate-100 hover:bg-slate-800/60 transition-colors"
+            >
+              About & CV
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 to-slate-950 p-5 shadow-lg">
+          <h2 className="text-sm font-semibold text-slate-100">
+            Snapshot
+          </h2>
+          <dl className="mt-4 space-y-3 text-xs text-slate-300">
+            <div className="flex justify-between gap-4">
+              <dt className="text-slate-400">Current</dt>
+              <dd className="text-right">Ph.D. Mathematics, Texas A&amp;M University</dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-slate-400">Interests</dt>
+              <dd className="text-right">
+                Mathematical biology, data science, functional analysis
+              </dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-slate-400">Experience</dt>
+              <dd className="text-right">10+ years teaching and mentoring students</dd>
+            </div>
+          </dl>
         </div>
-      </main>
+      </section>
     </div>
   );
 }
