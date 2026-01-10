@@ -1,15 +1,13 @@
 @import "tailwindcss";
-
-:root {
-  --background: #020617; /* slate-950 */
-  --foreground: #e5e7eb; /* slate-200 */
+.nav-active {
+  @apply relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-blue-600;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #020617;
-    --foreground: #e5e7eb;
-  }
+
+:root {
+  /* Off-white background and Near-black text */
+  --background: #f8fafc; /* slate-50 */
+  --foreground: #0f172a; /* slate-900 */
 }
 
 html {
@@ -19,7 +17,8 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at top, #0f172a 0, #020617 55%, #000 100%);
+  /* Soft light gradient */
+  background: radial-gradient(circle at top, #ffffff 0, #f8fafc 100%);
   color: var(--foreground);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
     "Segoe UI", sans-serif;
