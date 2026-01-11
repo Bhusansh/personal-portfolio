@@ -12,9 +12,15 @@
   "dependencies": {
     "@heroicons/react": "^2.2.0",
     "framer-motion": "^12.25.0",
+<<<<<<< HEAD
     "next": "^16.1.1",
     "react": "^19.2.3",
     "react-dom": "^19.2.3"
+=======
+    "next": "16.0.10",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+>>>>>>> 2d92e492052d1449f63aff54a89fc610ee395403
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.0",
