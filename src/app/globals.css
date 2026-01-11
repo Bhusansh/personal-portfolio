@@ -1,0 +1,29 @@
+@import "tailwindcss";
+.nav-active {
+  @apply relative pb-2 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-0.5 after:bg-blue-600;
+}
+
+
+:root {
+  /* Off-white background and Near-black text */
+  --background: #f8fafc; /* slate-50 */
+  --foreground: #0f172a; /* slate-900 */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* Soft light gradient */
+  background: radial-gradient(circle at top, #ffffff 0, #f8fafc 100%);
+  color: var(--foreground);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Segoe UI", sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
