@@ -9,7 +9,6 @@ import {
   AcademicCapIcon, 
   CodeBracketIcon 
 } from '@heroicons/react/24/outline';
-
 // FASTER variants - reduced delays
 const containerVariants = {
   hidden: { opacity: 0 },
