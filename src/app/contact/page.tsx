@@ -1,9 +1,10 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { EnvelopeIcon, IdentificationIcon, ChatBubbleLeftIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
+import emailjs from '@emailjs/browser';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -32,12 +33,46 @@ export default function ContactPage() {
     subject: '',
     message: ''
   });
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+  const formRef = useRef<HTMLFormElement>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // ✅ FIXED: Initialize EmailJS only on client-side
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      emailjs.init(process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || '');
+    }
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Demo - replace with real API later
-    alert('Demo form submitted! Connect to your email service next.');
-    setFormData({ name: '', email: '', subject: '', message: '' });
+    
+    if (!formRef.current) return;
+
+    setStatus('sending');
+    setErrorMsg('');
+
+    try {
+      const result = await emailjs.sendForm(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || '',
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || '',
+        formRef.current,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || ''
+      );
+
+      if (result.status === 200) {
+        setStatus('success');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        setTimeout(() => setStatus('idle'), 3000);
+      } else {
+        throw new Error('Invalid response status');
+      }
+    } catch (error: any) {
+      console.error('EmailJS Error:', error);
+      setStatus('error');
+      setErrorMsg(error.text || 'Failed to send message. Please try email directly.');
+      setTimeout(() => setStatus('idle'), 5000);
+    }
   };
 
   return (
@@ -157,7 +192,27 @@ export default function ContactPage() {
               Quick form for research collaborations and academic inquiries
             </p>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            {status === 'success' && (
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="mb-8 p-6 bg-emerald-100 border border-emerald-300 rounded-3xl text-center text-emerald-800 font-semibold"
+              >
+                🎉 Message sent successfully! Thank you.
+              </motion.div>
+            )}
+
+            {status === 'error' && (
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="mb-8 p-6 bg-red-100 border border-red-300 rounded-3xl text-center text-red-800 font-semibold"
+              >
+                {errorMsg}
+              </motion.div>
+            )}
+
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-semibold text-slate-700 mb-2">
@@ -165,13 +220,14 @@ export default function ContactPage() {
                   </label>
                   <input
                     id="name"
-                    name="name"
+                    name="user_name"
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="w-full px-4 py-4 rounded-2xl border border-slate-200 bg-white/50 backdrop-blur-sm text-lg placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
                     placeholder="Your name"
                     required
+                    disabled={status === 'sending'}
                   />
                 </div>
                 
@@ -181,13 +237,14 @@ export default function ContactPage() {
                   </label>
                   <input
                     id="email"
-                    name="email"
+                    name="user_email"
                     type="email"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full px-4 py-4 rounded-2xl border border-slate-200 bg-white/50 backdrop-blur-sm text-lg placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
                     placeholder="you@example.com"
                     required
+                    disabled={status === 'sending'}
                   />
                 </div>
               </div>
@@ -205,6 +262,7 @@ export default function ContactPage() {
                   className="w-full px-4 py-4 rounded-2xl border border-slate-200 bg-white/50 backdrop-blur-sm text-lg placeholder-slate-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
                   placeholder="Research collaboration, supervision, question..."
                   required
+                  disabled={status === 'sending'}
                 />
               </div>
 
@@ -221,19 +279,48 @@ export default function ContactPage() {
                   className="w-full px-4 py-4 rounded-2xl border border-slate-200 bg-white/50 backdrop-blur-sm text-lg placeholder-slate-400 resize-vertical focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-300"
                   placeholder="Tell me about your project or question..."
                   required
+                  disabled={status === 'sending'}
                 />
               </div>
 
               <motion.button
                 type="submit"
-                className="w-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white font-bold py-6 px-8 rounded-3xl text-xl shadow-2xl hover:shadow-3xl hover:scale-[1.02] transition-all duration-300 flex items-center justify-center gap-3"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+                disabled={status === 'sending'}
+                className={`w-full font-bold py-6 px-8 rounded-3xl text-xl shadow-2xl transition-all duration-300 flex items-center justify-center gap-3 ${
+                  status === 'sending'
+                    ? 'bg-slate-400 cursor-not-allowed text-slate-500 shadow-none'
+                    : 'bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white hover:shadow-3xl hover:scale-[1.02]'
+                }`}
+                whileHover={status === 'sending' ? {} : { scale: 1.02 }}
+                whileTap={status === 'sending' ? {} : { scale: 0.98 }}
               >
-                Send Message
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                </svg>
+                {status === 'sending' ? (
+                  <>
+                    Sending...
+                    <svg className="w-6 h-6 animate-spin" fill="none" viewBox="0 0 24 24">
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      />
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      />
+                    </svg>
+                  </>
+                ) : (
+                  <>
+                    Send Message
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                    </svg>
+                  </>
+                )}
               </motion.button>
             </form>
           </motion.div>
